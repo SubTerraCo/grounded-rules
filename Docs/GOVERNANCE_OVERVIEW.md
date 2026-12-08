@@ -93,7 +93,7 @@ One product, one code, one folder. The folder is the name people say.
 | GR | Grounded Rules | this repo | rules / CI / templates. Former code GV. Design record filenames GV-000x stay |
 | WL | White-label | — | commercial gate on Metro, not a package (PI-001: registry-only; no catalog row) |
 | — | Open UI | `packages/open-ui` | Material 3 palette, type, spacing. No app code |
-| — | crates | `crates/` | planned Cargo workspace — standalone Rust libraries and binaries (`voice-core`, `voice-server` as planned examples). Not Dewey apps |
+| — | crates | `crates/` | planned Cargo workspace — standalone Rust libraries and binaries (`voice-core`, `voice-server` as planned examples). Those crates will use APP `VC` (Voice) with area `SP` (Speech); registration is a separate PR |
 
 **Address aliases** (keep on existing Dewey addresses; not folders to build): `ST` (leftover Shell), `LO` (former Central live code), `OD` (former Open Time live code / Open Day), `MB` (Mailbot), `BB` (Billbot), `BI` (former Open Bill), `CH` (former Community), `MA` (former Media), `BS` (former Banking), `GV` (former Grounded Rules). Blocks has no code. Existing Blocks `BK/N-####` were rewritten to `OT/N-####` (PI-011 A) before `BK` was reclaimed for Banking.
 

@@ -10,7 +10,7 @@
 
 Locks Central's live runtime and the product-monorepo `crates/` folder. Host names and catalog `audience` from [PI-021](../POWERLINE_INPUT.md#pi-021-shell-swap-metro-central-pepper) / [GV-0005](GV-0005-hybrid-architecture-lock.md) still stand.
 
-This record does **not** register Voice (`VC`) or area `SP`, author a Rust reusable workflow, or create `crates/` on disk in this Grounded Rules repo.
+This record does **not** register Voice (`VC`) or area `SP` in the Dewey tables (that is a separate PR), author a Rust reusable workflow, or create `crates/` on disk in this Grounded Rules repo. The Central voice crates will use APP `VC` (Voice) with area `SP` (Speech) when that registration lands.
 
 ---
 
@@ -19,7 +19,7 @@ This record does **not** register Voice (`VC`) or area `SP`, author a Rust reusa
 | Ref | Decision |
 |-----|----------|
 | **D1** | **Central is a native Rust app with a Slint UI.** Path `apps/central`, code `CT`. Not Tauri. Not WebKitGTK. Rust is an allowed app language for Central. |
-| **D2** | **Top-level `crates/`** sits beside `apps/` and `packages/` in the product monorepo. It holds standalone Rust library and binary crates that are members of a Cargo workspace. Planned examples only: `crates/voice-core` (library) and `crates/voice-server` (binary). |
+| **D2** | **Top-level `crates/`** sits beside `apps/` and `packages/` in the product monorepo. It holds standalone Rust library and binary crates that are members of a Cargo workspace. Planned examples only: `crates/voice-core` (library) and `crates/voice-server` (binary). Those crates will use APP `VC` (Voice) with area `SP` (Speech); registration is a separate PR. |
 | **D3** | **TypeScript remains the default** for Metro, installable packages, leftover shells, and Grounded Rules. Python only when the work needs Python. Do not add Rust inside a TypeScript package to reach native APIs; put that code in Central or in `crates/`. |
 | **D4** | **Two runtimes still.** Central native Rust/Slint and Metro offline-first PWA. Do not collapse the two runtimes into one shell. |
 | **D5** | **Central native UI is Slint.** That is not a second web component kit. Metro, web packages, and other SubTerra-owned web UI stay on `packages/open-ui` Material 3 tokens. |
@@ -39,7 +39,7 @@ This record does **not** register Voice (`VC`) or area `SP`, author a Rust reusa
 
 ## 3. What this pass does not do
 
-- Register Dewey `VC` (Voice) or area `SP`
+- Register Dewey `VC` (Voice) or area `SP` in APP_REGISTRY / AREA_CODES / the catalog (planned mapping named above; registration is a separate PR)
 - Author a Rust reusable workflow (`ci-node.yml` / pnpm / Turbo still do not build Cargo)
 - Create the product monorepo or the `crates/` tree on disk here
 - Change catalog `audience` machine values

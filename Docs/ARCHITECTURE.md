@@ -49,8 +49,8 @@ packages/
   media/                 # MD — DaVinci, OBS, Loupedeck
   open-ui/               # Material 3 tokens. No app code
 crates/                  # Cargo workspace — standalone Rust libraries and binaries
-  voice-core/            # planned — library
-  voice-server/          # planned — binary
+  voice-core/            # planned — library (VC Voice / SP Speech; registration is a separate PR)
+  voice-server/          # planned — binary (VC Voice / SP Speech; registration is a separate PR)
 tooling/
   config-eslint/
   config-typescript/

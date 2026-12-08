@@ -380,5 +380,5 @@ Decisions (`open`). 1 item.
 - **Options:**
   - [x] A) Central (`CT`) is a native Rust app with a Slint UI. Rust is an allowed app language for Central. Top-level `crates/` holds standalone Cargo workspace members (planned examples: `crates/voice-core` library, `crates/voice-server` binary). Metro stays the public PWA. TypeScript remains the default for Metro, packages, leftover shells, and Grounded Rules.
   - [ ] B) Other (text)
-- **Text:** Powerline 2026-12-07. Central is native Rust/Slint, not Tauri. `crates/` is approved beside `apps/` and `packages/`. First planned members are `voice-core` (library) and `voice-server` (binary). Do not register VC or SP in this pass. CI Rust reusable workflow is follow-up.
+- **Text:** Powerline 2026-12-07. Central is native Rust/Slint, not Tauri. `crates/` is approved beside `apps/` and `packages/`. First planned members are `voice-core` (library) and `voice-server` (binary). Those crates will use APP `VC` (Voice) with area `SP` (Speech); registration is a separate PR. CI Rust reusable workflow is follow-up.
 - **More context:** [ARCHITECTURE.md](ARCHITECTURE.md) Stack. [DESIGN_RECORDS/GV-0008-central-rust-slint-crates.md](DESIGN_RECORDS/GV-0008-central-rust-slint-crates.md). [PI-021](#pi-021-shell-swap-metro-central-pepper) named Central as Tauri; this record supersedes that runtime.
