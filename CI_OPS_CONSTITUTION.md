@@ -3,7 +3,7 @@
 > Source of truth for Grounded Rules and for every repo that consumes it.
 > Product repos **consume** this document; they do not fork conflicting rules.
 >
-> **GV-0004 and [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md) supersede this constitution wherever they disagree.** The enterprise monorepo (Metro + packages, two runtimes, BSL for new original code, Tailwind Material 3 tokens, Rust only inside Tauri) is the current product shape. Readable summary: [Docs/GOVERNANCE_OVERVIEW.md](Docs/GOVERNANCE_OVERVIEW.md). Rules below still apply when GV-0004 is silent.
+> **GV-0004 and [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md) supersede this constitution wherever they disagree.** The enterprise monorepo (Central native Rust/Slint + Metro PWA, packages, `crates/`, two runtimes, BSL for new original code, Tailwind Material 3 tokens on web) is the current product shape. Readable summary: [Docs/GOVERNANCE_OVERVIEW.md](Docs/GOVERNANCE_OVERVIEW.md). Rules below still apply when GV-0004 is silent.
 
 **ciOpsVersion:** aligns with this repo's `package.json` version (`YY.M.D`).
 
@@ -18,21 +18,21 @@ Existing SubTerraCo product repos stay on `master` and keep calling Grounded Rul
 | Path | Repo | Role |
 |------|------|------|
 | this repo | `SubTerraCo/grounded-rules` | Grounded Rules — constitution, Dewey tables, manifest, reusable Actions, `@subterra/ci-ops` |
-| (product) `apps/` `packages/` `tooling/` | `SubTerraCo/luna-os` (rename to `SubTerraCo/central`) | Enterprise monorepo. Central (`CT`) is the local Tauri app and package host. Metro (`MT`) is the public PWA for social and ticketing. Blueprint: [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md) |
+| (product) `apps/` `packages/` `crates/` `tooling/` | `SubTerraCo/luna-os` (rename to `SubTerraCo/central`) | Enterprise monorepo. Central (`CT`) is the native Rust app with a Slint UI and the package host. Metro (`MT`) is the public PWA for social and ticketing. `crates/` holds standalone Cargo workspace members. Blueprint: [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md) |
 | `shell/` | `SubTerraCo/subterra-shell` | Leftover shell repo until Phase 1 copies what is still useful. Do not build leftover `apps/admin` folders or `packages/shell-core` |
 | existing `apps/<name>/` | per product (Blocks, Mailbot, …) | Leftover standalone app repos until folded into `packages/` / `apps/` in `central` |
 | existing `integrations/<name>/` | per integration (Anytype) | Leftover standalone integration repos until folded. Central may host the folded integration. Leftover PKM stays a dedicated Anytype workspace unless folded; it is not required as a monorepo package |
 
 ### 1.1 Shell targets (GV-0004; supersedes GV-0002 D1–D2)
 
-Exactly two executable runtimes. Central (`CT`, `apps/central`) is the local Tauri app. It hosts packages and integrations. A packages-under-Central path is a legitimate, sanctioned shape (conflict 4 rewritten, Powerline lock 2026-09-30). Metro (`MT`, `apps/metro`) is the public offline-first PWA for social media and ticketing. Metro and Central data do not share a read or write path unless the owner turns on the optional data bridge. The owner-marked bridge allowlist is Open Books (`OB`), Open Bill (`OL`), Open Time (`OT`), and Anytype (`AT`).
+Exactly two executable runtimes. Central (`CT`, `apps/central`) is the native Rust app with a Slint UI (Powerline lock 2026-12-07). It hosts packages and integrations. A packages-under-Central path is a legitimate, sanctioned shape (conflict 4 rewritten, Powerline lock 2026-09-30). Metro (`MT`, `apps/metro`) is the public offline-first PWA for social media and ticketing. Metro and Central data do not share a read or write path unless the owner turns on the optional data bridge. The owner-marked bridge allowlist is Open Books (`OB`), Open Bill (`OL`), Open Time (`OT`), and Anytype (`AT`).
 
 | Shell | Path | Runtime | Hosts |
 |-------|------|---------|-------|
-| Central | `apps/central` | Tauri v2 + React 19 + Vite | Local app and package host. Windows, macOS, Android, iOS, and Arch Linux (Omarchy). Code `CT` |
+| Central | `apps/central` | Native Rust + Slint | Local app and package host. Windows, macOS, Android, iOS, and Arch Linux (Omarchy). Code `CT` |
 | Metro | `apps/metro` | Offline-first PWA | Social media and ticketing (event page, tickets, show log). Code `MT` |
 
-Shared UI is `packages/open-ui` (Material 3). Shared local facts go through the hub. Upstream cores stay dependencies or forks: Actual's API for the ledger, any-sync at the PKM boundary, Flarum for community. Blueprint: [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md). Record: [GV-0004](Docs/DESIGN_RECORDS/GV-0004-enterprise-monorepo.md).
+Shared web UI is `packages/open-ui` (Material 3). Central's native UI is Slint. Shared local facts go through the hub. Upstream cores stay dependencies or forks: Actual's API for the ledger, any-sync at the PKM boundary, Flarum for community. Blueprint: [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md). Record: [GV-0004](Docs/DESIGN_RECORDS/GV-0004-enterprise-monorepo.md).
 
 Leftover `apps/admin` folders and `packages/shell-core` from GV-0002 are not the paths to build. `subterra-shell` remains until the monorepo exists.
 
@@ -294,9 +294,9 @@ Grounded Rules owns six reusable workflows in `.github/workflows/`. Product repo
 |----------|---------|--------|
 | `ci-node.yml` | Install · type-check · lint · build · manifest validate | **Live** |
 | `deploy-web.yml` | Vercel deploy from `master` | **Live** |
-| `release-desktop.yml` | Desktop installer (authored against Electron / Blocks) | R0 stub — leftover Blocks repo, no Dewey code. Central ships with Tauri; do not treat this stub as the Central pipeline |
+| `release-desktop.yml` | Desktop installer (authored against Electron / Blocks) | R0 stub — leftover Blocks repo, no Dewey code. Central ships as native Rust/Slint; do not treat this stub as the Central pipeline |
 | `publish-npm.yml` | Publish `@subterra/*` packages | R0 stub — blocked on SDK code. Tokens move to `packages/open-ui` in the monorepo |
-| `build-android.yml` | Expo EAS Android build | R0 stub — leftover Blocks repo, no Dewey code. Central Android is Tauri, not Expo |
+| `build-android.yml` | Expo EAS Android build | R0 stub — leftover Blocks repo, no Dewey code. Central Android is the native Rust/Slint app, not Expo |
 | `nightly-dev-push.yml` | Nightly batch seal onto `dev` | R0 stub — leftover Blocks repo, no Dewey code |
 
 `R0 stub` means the workflow is authored and syntactically valid but not yet wired to a consumer. Do not delete stubs; wire them when a consumer appears.
@@ -394,7 +394,7 @@ GV-0002 D3/D6 historically listed TK as `audience: [admin]` only. The live catal
 
 ### 13.4 Dewey areas added for catalog `member`
 
-Reserved in GV-0002 D7. Catalog `member` mounts on Metro. Catalog `admin` mounts on Central. Central is the local Tauri app. Metro is the public PWA for social and ticketing.
+Reserved in GV-0002 D7. Catalog `member` mounts on Metro. Catalog `admin` mounts on Central. Central is the native Rust app with a Slint UI. Metro is the public PWA for social and ticketing.
 
 | Code | Area |
 |------|------|
@@ -417,19 +417,20 @@ Existing `AU` (Auth / device identity) and `NF` (NFC / crypto tags) cover challe
 
 ## 14. Implementation language
 
-**New application code is TypeScript.** This rule applies to every SubTerraCo repository.
+**New application code is TypeScript**, except Central and standalone Cargo crates as locked below. This rule applies to every SubTerraCo repository.
 
 | Allowed | When |
 |---------|------|
-| TypeScript (`.ts`, `.tsx`) | All new app, shell, integration, library, and service code |
+| TypeScript (`.ts`, `.tsx`) | Metro, installable packages, leftover shells, Grounded Rules, and other new app, integration, library, and service code that is not Central or a `crates/` member |
+| Rust | Central (`apps/central`): native app language with a Slint UI. Standalone library and binary crates that are members of the product Cargo workspace (`crates/`). Powerline lock 2026-12-07 / GV-0008 |
 | Python | Only when the work needs Python: an existing Python service, script, or tool, or a job that Python is required to perform |
 | JavaScript (`.js`, `.cjs`, `.mjs`) | Only for config and tooling files that the tool itself requires to be JavaScript |
 
 Do not add new JavaScript or JSX (`.jsx`) for application code. `.tsx` is TypeScript; use it when a file needs JSX syntax.
 
-Rust is allowed only inside Tauri v2 native bindings: file system, local process IPC, hardware NFC, and DaVinci socket control (GV-0004). Application logic stays TypeScript.
+Rust is **not** a general app language. Metro, packages, leftover shells, and Grounded Rules stay TypeScript. Do not add Rust inside a TypeScript package to reach native APIs; put that code in Central or in `crates/`.
 
-This rule does not require converting existing code. New code follows it. An existing Python service stays Python, and new modules of that service may be Python. A new app or library starts in TypeScript.
+This rule does not require converting existing code. New code follows it. An existing Python service stays Python, and new modules of that service may be Python. A new app or library starts in TypeScript unless it is Central or a `crates/` member.
 
 ---
 
@@ -456,6 +457,7 @@ Design record: [GV-0003](Docs/DESIGN_RECORDS/GV-0003-material-3.md).
 |------|-----|
 | Vendor-fork UI (Actual screens while they track upstream) | Restyling upstream UI makes every sync a conflict and blocks contributing back. Open Books (`OB`) uses `@actual-app/api` and our Material 3 wrapper |
 | Tools with no UI (`tag-writer`) | Nothing to theme |
+| Central native UI (Slint) | Central (`apps/central`) is a native Rust app. Its UI is Slint, not React/Tailwind. This is not a second web component kit. Metro, web packages, and other SubTerra-owned web UI stay on `packages/open-ui` |
 
 A repo that claims an exemption says so in its `.cursor/rules/` and in the manifest when the vendor-fork flag exists. The exemption covers that repo's upstream UI only. New SubTerra screens inside an exempt repo still use Material 3.
 

@@ -8,29 +8,29 @@ Copy this file to the monorepo root at Phase 1. Until that repo exists, this cop
 
 ## Shell roles (Powerline lock 2026-09-30)
 
-- **Central** (`apps/central`, `CT`) is the **local Tauri app** and the host for app packages and integrations. Catalog `audience` `admin` mounts here. Address aliases: `LO`, `SC`, `ST`.
+- **Central** (`apps/central`, `CT`) is the **native Rust app with a Slint UI** and the host for app packages and integrations. Catalog `audience` `admin` mounts here. Address aliases: `LO`, `SC`, `ST`. Powerline lock 2026-12-07: not Tauri.
 - **Metro** (`apps/metro`, `MT`) is the **public PWA** for social media and ticketing (event page, tickets, show log). Catalog `audience` `member` mounts here. Address alias: `SM`.
-- This framing overrides the earlier Tauri-social / PWA-hub assignment. Social and tickets stay with Metro and move onto the PWA. The local build and the packages stay with Central and move onto Tauri.
+- This framing overrides the earlier Tauri-social / PWA-hub assignment, and the later Central-as-Tauri assignment (PI-021). Social and tickets stay with Metro and move onto the PWA. The local build and the packages stay with Central as native Rust/Slint.
 - **Anytype as a Central integration is the intended shape.** Classification is Dewey `role: integration` only — not plugin/extension. Leftover PKM still lives in a dedicated Anytype workspace and is not required to be a monorepo package; Central **hosts the integration**.
 - **Conflict 4 rewritten (Powerline lock 2026-09-30).** Old cut: forcing a packages path under Central invents a product shape Grounded Rules already cut. **New rule:** Central hosts packages and integrations as the personal AI hub and tool suite. A packages-under-Central path (`apps/central/packages/` or equivalent host layout, plus Central-hosted integrations) is a **legitimate, sanctioned** shape.
 - **Metro↔Central data bridge allowlist** (owner-marked, off by default): Open Books (`OB`), Open Bill (`OL`), Open Time (`OT`), and Anytype (`AT`).
 
 ## Stack
 
-- TypeScript strict mode for UI, domain logic, and shared types. React 19. Vite.
-- Two shells only: `apps/central` (Tauri v2 local app for Windows, macOS, Android, iOS, and Arch Linux; hosts packages) and `apps/metro` (offline-first PWA; social media and ticketing).
+- Two shells only: `apps/central` (native Rust app with a Slint UI for Windows, macOS, Android, iOS, and Arch Linux; hosts packages) and `apps/metro` (offline-first PWA; social media and ticketing).
+- TypeScript strict mode for Metro, installable packages, leftover shells, and shared web types. React 19. Vite.
+- Rust is an allowed app language for Central. Standalone Rust libraries and binaries live in top-level `crates/` as Cargo workspace members (planned examples: `crates/voice-core` library, `crates/voice-server` binary). Metro, packages, leftover shells, and Grounded Rules stay TypeScript (Python only when the work needs Python). Do not add Rust inside a TypeScript package to reach native APIs.
 - Arch builds install on Omarchy. That machine is the dedicated local AI host: Ollama runs there, and `packages/pepper` calls it on localhost. Ship an AppImage and a PKGBUILD.
-- Rust only inside Tauri bindings: filesystem, local IPC, NFC hardware, DaVinci socket.
 - Local hub store: SQLite via SQLCipher, hub documents synced with Yjs.
 - Finance store: Actual's own SQLite CRDT inside `packages/open-books` (`OB`), via `@actual-app/api`. Do not wrap Actual's file in a second CRDT. Invoicing is `packages/open-bill` (`OL`).
 - Leftover PKM lives in a dedicated Anytype workspace. It is not required as a monorepo package, and the shell hub does not require it. Central **hosts** the Anytype integration (and may host other packages). A packages-under-Central path is sanctioned (conflict 4 rewritten, 2026-09-30). The Metro↔Central bridge may copy owner-marked Anytype (`AT`) records. **Grok bot Anytype** ([GV-0007](DESIGN_RECORDS/GV-0007-grok-bot-anytype.md)): Central owns the Local API client and credentials; Cara only runs Anytype desktop on `127.0.0.1:31009`.
-- Material 3 tokens in `packages/open-ui`, generated with `@material/material-color-utilities`, applied through the Tailwind preset in `tooling/config-tailwind`. `packages/open-ui` owns palette, type, and spacing. Locked palette: purple `#400080`, pink `#ED1CAD`, light blue `#1CEDC5`, teal `#008080`. Type: interim Material 3 type scale (display, headline, title, body, label); font families are not locked. Spacing: 4dp baseline grid. The single amber seed `#e8a54b` is withdrawn. No arbitrary Tailwind values. No hardcoded hex or RGB in `.tsx` (docs may cite these palette hexes; product screens use tokens). Token *code* is not in this Grounded Rules repo.
+- Material 3 tokens in `packages/open-ui`, generated with `@material/material-color-utilities`, applied through the Tailwind preset in `tooling/config-tailwind`. `packages/open-ui` owns palette, type, and spacing. Locked palette: purple `#400080`, pink `#ED1CAD`, light blue `#1CEDC5`, teal `#008080`. Type: interim Material 3 type scale (display, headline, title, body, label); font families are not locked. Spacing: 4dp baseline grid. The single amber seed `#e8a54b` is withdrawn. No arbitrary Tailwind values. No hardcoded hex or RGB in `.tsx` (docs may cite these palette hexes; product screens use tokens). Token *code* is not in this Grounded Rules repo. Central's native UI is Slint, not React/Tailwind; Metro and web packages stay on `open-ui`.
 
 ## Apps and packages
 
 ```
 apps/
-  central/               # CT — local Tauri app; hosts packages (aliases LO, SC, ST)
+  central/               # CT — native Rust + Slint; hosts packages (aliases LO, SC, ST)
     packages/            # SANCTIONED — Central-hosted packages
     integrations/        # SANCTIONED — Central-hosted integrations (Anytype / Grok bot Anytype)
   metro/                 # MT — public PWA; social and ticketing (alias SM)
@@ -48,6 +48,9 @@ packages/
   home-assistant/        # HA — Home Assistant client
   media/                 # MD — DaVinci, OBS, Loupedeck
   open-ui/               # Material 3 tokens. No app code
+crates/                  # Cargo workspace — standalone Rust libraries and binaries
+  voice-core/            # planned — library
+  voice-server/          # planned — binary
 tooling/
   config-eslint/
   config-typescript/
@@ -99,7 +102,7 @@ Optional facts another package might have written are read from the hub only aft
 
 Leftover PKM stays in a dedicated Anytype workspace and is not required as a package in this monorepo. Open Axiom is cut. The shell hub is the store for installed packages. Other people are not required to run Anytype. Central hosts packages and integrations, including Anytype / Grok bot Anytype (Dewey `role: integration` only — not plugin/extension). A packages-under-Central path is sanctioned (conflict 4 rewritten, Powerline lock 2026-09-30). Client topology: [GV-0007](DESIGN_RECORDS/GV-0007-grok-bot-anytype.md) (Central owns Local API client; Cara runs Anytype desktop on `127.0.0.1:31009` only).
 
-The same package can be installed in Metro, in the Central PWA, or in both. Each shell has its own hub. Installing it in one shell does not install it in the other. Metro as the social app consumes extensions and packages hosted in Central.
+The same package can be installed in Metro, in Central, or in both. Each shell has its own hub. Installing it in one shell does not install it in the other. Metro as the social app consumes extensions and packages hosted in Central.
 
 Catalog registration for these packages uses `audience` as the mount gate. Do not write leftover twin fields (`role: app|integration`, `marketplace: apps|integrations`, twin SDKs) on new Pepper items. Leftover Anytype keeps Dewey `role: integration`.
 
@@ -107,7 +110,7 @@ A person who uses both shells may turn on a data bridge. It is off by default. T
 
 ## Metro access
 
-Metro is the public PWA for social media and ticketing. NFC still opens an event page after NTAG424 challenge-response. A UID alone does not sign anyone in. Central is the local Tauri app and hosts the packages Metro consumes.
+Metro is the public PWA for social media and ticketing. NFC still opens an event page after NTAG424 challenge-response. A UID alone does not sign anyone in. Central is the native Rust app with a Slint UI and hosts the packages Metro consumes.
 
 The tag holder is an anonymous member. They can buy tickets, keep a log of shows, hold digital goods, and follow artists on a limited profile. They may set an alias. Seeing which shows friends attend is off until they turn that permission on, and each person controls their own visibility.
 
@@ -141,11 +144,11 @@ Monetization is the BSL seat key and PoweredUpLabs hosting for Central, ticket p
 
 ## Phases
 
-1. Workspace skeleton matching this layout, strict TypeScript, ESLint 9 flat config, pnpm workspace, Turborepo.
-2. Shell hub on SQLite (`better-sqlite3` in Tauri, SQL.js or WASM on the web) and Yjs. `packages/open-books` around `@actual-app/api`. `packages/open-bill` stays a separate invoicing package. Anytype is a Central-hosted integration (leftover PKM workspace is not required as a monorepo package; packages-under-Central is sanctioned). The owner-marked Metro↔Central bridge allowlist is Open Books, Open Bill, Open Time, and Anytype.
+1. Workspace skeleton matching this layout, including the Cargo workspace for `crates/`. Strict TypeScript, ESLint 9 flat config, pnpm workspace, and Turborepo for the Node/web tree.
+2. Shell hub on SQLite (native on Central, SQL.js or WASM on Metro) and Yjs. `packages/open-books` around `@actual-app/api`. `packages/open-bill` stays a separate invoicing package. Anytype is a Central-hosted integration (leftover PKM workspace is not required as a monorepo package; packages-under-Central is sanctioned). The owner-marked Metro↔Central bridge allowlist is Open Books, Open Bill, Open Time, and Anytype.
 3. `packages/pepper` with the provider interface and a tool registry for Open Books, Open Time, and Media. Default the local provider at the Omarchy host.
-4. `packages/open-ui` Material 3 tokens (palette, type scale, 4dp spacing) and domain widgets: schedule kanban, receipt inspector, invoice preview, topic voting.
-5. Bundle `apps/central` in Tauri, including the Arch Linux / Omarchy target, and `apps/metro` as the PWA. Confirm an unlinked Central hub cannot read Metro data. Confirm a linked bridge copies only Open Books, Open Bill, Open Time, and Anytype records the owner marked.
+4. `packages/open-ui` Material 3 tokens (palette, type scale, 4dp spacing) and domain widgets: schedule kanban, receipt inspector, invoice preview, topic voting. Central's native UI is Slint; web/PWA screens stay on `open-ui`.
+5. Bundle `apps/central` as the native Rust/Slint app, including the Arch Linux / Omarchy target, and `apps/metro` as the PWA. Confirm an unlinked Central hub cannot read Metro data. Confirm a linked bridge copies only Open Books, Open Bill, Open Time, and Anytype records the owner marked.
 6. Playwright suites listed under CI.
 
 ## Festy Blocks
@@ -166,7 +169,7 @@ These files were searched before building. Vendor roadmaps inside `actual/` stay
 | Plan | Still used | Dropped |
 |------|------------|---------|
 | `subterra-shell` roadmap, August 2026 | Marketplace of optional packages | Electron and Next shells, leftover admin/member folder split, separate Apps and Integrations tabs, code `ST` as the thing to build |
-| `blocks` roadmap | Kanban, timeline, quick-add, and task fields are the Open Time (`OT`) screen spec. Blocks has no Dewey code | Windows-desktop-first order. Central Tauri is the local shell |
+| `blocks` roadmap | Kanban, timeline, quick-add, and task fields are the Open Time (`OT`) screen spec. Blocks has no Dewey code | Windows-desktop-first order. Central native Rust/Slint is the local shell |
 | `blocks/Docs/Integrations/HERMES_ECOSYSTEM_ARCHITECTURE.md` | A local agent with tools for Blocks, Billbot, Mailbot, and Anytype | Separate repos and MCP as the architecture. The agent is `packages/pepper`. Packages do not import each other |
 | `mailbot/cursor_gmail_api_auto_sorting_bot_strat.md` | A later Mailbot slice can pull a bill PDF and hand line items to Billbot if both are installed | Google Sheets as the system of record. The chat export is not a spec |
 | GV-0001, GV-0002 | Dewey codes, audience, NFC challenge-response, vendor `upstream` remotes | Leftover admin/member folder layout, Electron shell, separate GitHub repos as the product shape |

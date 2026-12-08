@@ -17,12 +17,12 @@ The enterprise blueprint wins wherever it disagrees with GV-0001, GV-0002, or GV
 | # | Old ruling | Blueprint | Resolution |
 |---|------------|-----------|------------|
 | C1 | One GitHub repo per app (§1) | One pnpm + Turborepo monorepo | The product is the monorepo. Grounded Rules (`subterra-governance`) stays this rules repo. `tooling/design-governance` enforces tokens; it does not fork the constitution |
-| C2 | Shells are leftover `apps/admin` plus a member PWA over `shell-core` (GV-0002) | Exactly two runtimes: Tauri v2 and a PWA | Build `apps/metro` (Tauri, including Arch Linux / Omarchy) and `apps/central` (PWA). Do not create leftover `apps/admin` folders or a second PWA runtime besides Central |
-| C3 | Electron + Next shell | Vite, React 19, Tauri v2 | Tauri + Vite. `subterra-shell` stays until Phase 1 copies what is still useful |
+| C2 | Shells are leftover `apps/admin` plus a member PWA over `shell-core` (GV-0002) | Exactly two runtimes: Tauri v2 and a PWA | **Rewritten 2026-12-07 (GV-0008 / PI-023).** Two runtimes: Central (`apps/central`) is native Rust + Slint; Metro (`apps/metro`) is the offline-first PWA. Do not create leftover `apps/admin` folders or a second PWA runtime besides Metro |
+| C3 | Electron + Next shell | Vite, React 19, Tauri v2 | **Rewritten 2026-12-07 (GV-0008 / PI-023).** Metro is Vite + React 19 as a PWA. Central is native Rust + Slint. `subterra-shell` stays until Phase 1 copies what is still useful |
 | C4 | Every repo defaults to `master` (§4.1) | The first blueprint draft used `main` and `staging` | Withdrawn. The monorepo uses `master` and `dev`, same as every other SubTerraCo repo |
 | C5 | pnpm 11.14, reusable `ci-node.yml@v1` | pnpm 9, Node 22, Turbo pipeline in-repo | Monorepo CI is the blueprint pipeline (pnpm 9, Node 22). This Grounded Rules repo keeps its own workflow |
 | C6 | Material Web and `@subterra/shell-ui` (GV-0003 D2–D3); later a single amber seed `#e8a54b` (GV-0003 D4) | Tailwind + `@material/material-color-utilities`, `packages/open-ui` | Material 3 stays. Tokens live in `packages/open-ui`, which owns palette, type, and spacing. Arbitrary Tailwind values and hardcoded colors in `.tsx` fail CI. Locked palette: purple `#400080`, pink `#ED1CAD`, light blue `#1CEDC5`, teal `#008080`. Type: interim Material 3 type scale; font families pending Powerline. Spacing: 4dp grid. Amber `#e8a54b` is withdrawn. (`packages/ui` was a draft folder name; the locked path is `open-ui`.) Token *code* is product-repo work, not this Grounded Rules repo. |
-| C7 | New Rust is forbidden (§14) | Rust for Tauri bindings only | Rust is allowed only in those bindings. App logic stays TypeScript |
+| C7 | New Rust is forbidden (§14) | Rust for Tauri bindings only | **Rewritten 2026-12-07 (GV-0008 / PI-023).** Rust is an allowed app language for Central (`apps/central`, native Rust + Slint). Standalone Rust crates live in top-level `crates/`. Metro, packages, leftover shells, and Grounded Rules stay TypeScript |
 | C8 | Public repos are MIT | BSL 1.1, Apache 2.0 after 36 months, commercial key for 5+ seats | BSL applies to new original monorepo code. See §3. MIT files already published stay MIT |
 | C9 | Actual UI is a vendor-fork exemption | Import `@actual-app/api` into the budgeting package | Package is `packages/open-books`, code `OB`. Open Bill stays `packages/open-bill`, code `BI`. Use the headless API. Actual's SQLite CRDT stays inside Open Books. SQLCipher is the hub store |
 | C10 | Three NFC repos revive as TK | A Solana-named package and code `SN` | Withdrawn. The package is `packages/subtoken` and the code stays `TK`. NTAG424 and Solana live inside Subtoken. UID-only login stays forbidden |
@@ -48,7 +48,7 @@ Open stays on names that would collide with a published app. The others use the 
 | Code | Name | Path | What it is |
 |------|------|------|------------|
 | MT | Metro | `apps/metro` | Public PWA. Social media and ticketing. Former live code `SM` is an address alias |
-| CT | Central | `apps/central` | Local Tauri app and package host, including Arch / Omarchy. Former live codes `SC` and `LO` are address aliases. Replaces ST |
+| CT | Central | `apps/central` | Native Rust app with a Slint UI, and the package host, including Arch / Omarchy. Former live codes `SC` and `LO` are address aliases. Replaces ST |
 | PR | Pepper | `packages/pepper` | Agent router. Hermes is the runtime. Former live code `LU` is an address alias. Gemma 4 12B through Ollama. Installs on Central |
 | OT | Open Time | `packages/open-time` | Tasks, timeline, Quick Blocks, Festy crew tools. Former code `OD` is an address alias. Blocks has no Dewey code |
 | OS | Open Sort | `packages/open-sort` | Mail labels and archive. Replaces MB |

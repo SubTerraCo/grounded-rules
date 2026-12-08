@@ -15,7 +15,7 @@ Locks a dual-shell model: an admin shell and a member-facing public shell. Marke
 
 **Superseded by GV-0004 and PI-021:** leftover `apps/admin` / shared `shell-core` folder sketch, and separate product repos as the product shape. Build `apps/central` (`CT`, aliases `LO`, `SC`, `ST`) and `apps/metro` (`MT`, alias `SM`).
 
-**Live roles (PI-021):** Central is the local Tauri app and package host. Metro is the public PWA for social and ticketing. Catalog `audience` machine values stay `admin` and `member`. `admin` maps to Central. `member` maps to Metro.
+**Live roles (PI-021 host names; PI-023 runtime):** Central is the native Rust app with a Slint UI and the package host. Metro is the public PWA for social and ticketing. Catalog `audience` machine values stay `admin` and `member`. `admin` maps to Central. `member` maps to Metro.
 
 ---
 
