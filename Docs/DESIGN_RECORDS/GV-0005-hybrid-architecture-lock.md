@@ -4,7 +4,7 @@
 |--|--|
 | **Address** | `GV.CX.DV.01.050.010` |
 | **Release** | `v26.09.30` |
-| **Status** | Design locked — hybrid: team Yes 6–0. Runtimes follow [PI-021](../POWERLINE_INPUT.md#pi-021-shell-swap-metro-central-pepper). Recorded as PI-022 |
+| **Status** | Design locked — hybrid: team Yes 6–0. Host names follow [PI-021](../POWERLINE_INPUT.md#pi-021-shell-swap-metro-central-pepper). Central runtime follows [PI-023](../POWERLINE_INPUT.md#pi-023-central-rust-slint-crates) / [GV-0008](GV-0008-central-rust-slint-crates.md). Recorded as PI-022 |
 | **Owner** | Grounded Rules agent (GV) |
 | **Blueprint** | [Docs/ARCHITECTURE.md](../ARCHITECTURE.md) |
 
@@ -27,7 +27,7 @@ One platform, two entry apps (hosts), shared standalone packages.
 | **D3** | **Bundles / suites are deferred.** Do not invent marketplace bundles in this pass. Packages remain independently loadable. Hosts are the two shells, not a bundle SKU. Central as “suite of all tools” is **display / host role**, not a marketplace bundle SKU. |
 | **D4** | **White-label (`WL`) is the commercial gate only.** No new Dewey APP code. First-run wizard on Central. Brand pack in `packages/open-ui`. [PI-001](../POWERLINE_INPUT.md#pi-001-white-label-catalog-row): registry-only, no catalog row. [PI-015](../POWERLINE_INPUT.md#pi-015-white-label-first-run-dewey-path) Preferred: no `BR` / `packages/open-brand`; no fourth shell. **WL stays on Central, the local app.** |
 | **D5** | **Per-package Devs when needed** — org / process under the repo lead. Not a Dewey code and not a catalog row. |
-| **D6** | **Hold two runtimes.** Central (`CT`) is Tauri. Metro (`MT`) is the PWA. Unify **packages** only. Do not collapse the two runtimes into one shell. PI-021 swapped which name sits on which runtime. |
+| **D6** | **Hold two runtimes.** Central (`CT`) is native Rust + Slint (PI-023). Metro (`MT`) is the PWA. Unify **packages** only. Do not collapse the two runtimes into one shell. PI-021 swapped which name sits on which runtime; PI-023 replaced Central's Tauri runtime. |
 
 ---
 
@@ -38,7 +38,7 @@ Live hosts follow PI-021. This is audience / display framing only — **not** a 
 | Host | Dewey | Path | Runtime | Catalog `audience` | Display framing |
 |------|-------|------|---------|-------------------|-----------------|
 | Metro | `MT` (alias `SM`) | `apps/metro` | Offline-first PWA | `member` | **Social media and ticketing** |
-| Central | `CT` (aliases `SC`, `LO`) | `apps/central` | Tauri v2 | `admin` | **Local app and package host.** Pepper (`PR`) installs here |
+| Central | `CT` (aliases `SC`, `LO`) | `apps/central` | Native Rust + Slint | `admin` | **Local app and package host.** Pepper (`PR`) installs here |
 
 Withdrawn on this record (do not reuse as live display):
 
@@ -53,7 +53,7 @@ Unchanged underneath:
 - On-disk paths (`apps/metro`, `apps/central`, `packages/pepper`; packages-under-Central sanctioned)
 - Catalog `audience` machine values `admin` \| `member` and the fail-closed default
 - WL commercial gate on Central (wizard on Central; brand pack in `open-ui`)
-- Dual-shell runtimes (Tauri + PWA)
+- Dual-shell runtimes (native Rust/Slint Central + PWA Metro)
 - Bridge allowlist OB + OL + OT + AT
 
 **Pepper** the package is `packages/pepper`, Dewey `PR` (alias `LU`). Pepper installs on Central. Hermes is the runtime.
@@ -64,9 +64,9 @@ Unchanged underneath:
 
 | Record | What still stands | What this record adds |
 |--------|-------------------|------------------------|
-| [PI-019](../POWERLINE_INPUT.md#pi-019-central-hub-metro-social-anytype) / PR #19 | Packages-under-Central sanctioned; bridge OB+OL+OT+AT | Hybrid naming (D1–D6). PI-021 is the live runtime: Central is Tauri, Metro is the PWA. |
-| [GV-0004](GV-0004-enterprise-monorepo.md) C1 | The product is one pnpm + Turborepo monorepo | That shape is named **hybrid**: one repo, two hosts, standalone packages. Not polyrepo. Not “omni-repo”. |
-| GV-0004 C2 | Exactly two runtimes: Tauri v2 and a PWA | Hold that split. Unify packages only. |
+| [PI-019](../POWERLINE_INPUT.md#pi-019-central-hub-metro-social-anytype) / PR #19 | Packages-under-Central sanctioned; bridge OB+OL+OT+AT | Hybrid naming (D1–D6). PI-021 named the hosts; PI-023 is the live Central runtime (native Rust/Slint). Metro is the PWA. |
+| [GV-0004](GV-0004-enterprise-monorepo.md) C1 | The product is one pnpm + Turborepo monorepo | That shape is named **hybrid**: one repo, two hosts, standalone packages. Not polyrepo. Not “omni-repo”. `crates/` is the Cargo workspace beside `apps/` and `packages/`. |
+| GV-0004 C2 | Exactly two runtimes: Tauri v2 and a PWA | **Rewritten 2026-12-07:** Central native Rust/Slint + Metro PWA. Unify packages only. See [GV-0008](GV-0008-central-rust-slint-crates.md). |
 | GV-0004 C15 / C16 | Anytype Central integration; packages-under-Central sanctioned | Not reopened. Not plugin / extension. |
 | [GV-0002](GV-0002-nexus-dual-shell.md) D1, D4 | Two shells; `audience` `admin` / `member` | Display framing of those shells is §2. Machine values are not renamed. |
 | GV-0002 D7 | Dewey areas `SO` (Social / feed) and `EV` (Events / ticketing) | Area codes are **not** rewritten. Metro as the social media app does not move `SO` onto `SM`. |
@@ -78,7 +78,7 @@ Where live blueprint prose disagrees with older “Metro = personal / Central = 
 
 ## 4. Install-matrix flags (do not invent a rewrite)
 
-Install cells follow ARCHITECTURE. Metro is the public PWA. Central is the local Tauri host.
+Install cells follow ARCHITECTURE. Metro is the public PWA. Central is the native Rust/Slint host.
 
 | Flag | Tension | What this record does |
 |------|---------|------------------------|

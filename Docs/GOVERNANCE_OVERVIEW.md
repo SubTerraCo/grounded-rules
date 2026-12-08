@@ -11,11 +11,13 @@
 There is no third audience. “Powerline” is an owner/approver of archive decisions, not an `audience` value. “Collective” is not an `audience` value.
 
 **Date:** 2026-09-30 (Powerline lock: Central = personal AI hub; Metro = social; packages-under-Central sanctioned; bridge allowlist OB+OL+OT+AT)  
+**Runtime update:** 2026-12-07 (Powerline: Central is native Rust/Slint, not Tauri; top-level `crates/` approved — PI-023 / GV-0008)  
 **This document** is a readable merge of the locked rulings in this repo. It does not replace them.
 
 | If you need | Read |
 |-------------|------|
 | Product shape (wins on conflict) | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Central runtime + `crates/` | [DESIGN_RECORDS/GV-0008-central-rust-slint-crates.md](DESIGN_RECORDS/GV-0008-central-rust-slint-crates.md) |
 | Conflict resolutions | [DESIGN_RECORDS/GV-0004-enterprise-monorepo.md](DESIGN_RECORDS/GV-0004-enterprise-monorepo.md) |
 | Grok bot Anytype (Cara Local API, AT integration) | [DESIGN_RECORDS/GV-0007-grok-bot-anytype.md](DESIGN_RECORDS/GV-0007-grok-bot-anytype.md) (conflict three + four resolved; [PI-020](POWERLINE_INPUT.md#pi-020-grok-bot-anytype-destination) answered) |
 | Dewey, versioning, NFC, Material 3, license (when the blueprint is silent) | [../CI_OPS_CONSTITUTION.md](../CI_OPS_CONSTITUTION.md) |
@@ -39,7 +41,7 @@ Existing SubTerraCo product repos (`subterra-shell`, `Blocks`, `mailbot`, `subte
 ## 2. Source of truth (conflict order)
 
 1. **[ARCHITECTURE.md](ARCHITECTURE.md)** — enterprise monorepo blueprint. Wins where it disagrees with older rulings.
-2. **[GV-0004](DESIGN_RECORDS/GV-0004-enterprise-monorepo.md)** — locked conflict table and names/codes.
+2. **[GV-0004](DESIGN_RECORDS/GV-0004-enterprise-monorepo.md)** — locked conflict table and names/codes. C2/C3/C7 runtime rewritten by [GV-0008](DESIGN_RECORDS/GV-0008-central-rust-slint-crates.md) (2026-12-07).
 3. **[CI_OPS_CONSTITUTION.md](../CI_OPS_CONSTITUTION.md)** — applies where the blueprint is silent (Dewey format, `master`, audience, NFC crypto, design gates, reusable workflows for leftover repos).
 4. Older design records — historical locks. What still stands is called out on each record:
    - GV-0001: GitHub org, Team plan, reusable pipelines, vendor `upstream`, workspace QA location.
@@ -52,16 +54,16 @@ Existing SubTerraCo product repos (`subterra-shell`, `Blocks`, `mailbot`, `subte
 
 Two runtimes only:
 
-| Shell | Path | Runtime | Audience | Product role (Powerline lock 2026-09-30, PI-021) |
+| Shell | Path | Runtime | Audience | Product role (Powerline lock 2026-09-30, PI-021; runtime PI-023) |
 |-------|------|---------|----------|--------------------------------------------------|
-| Central | `apps/central` (`CT`) | Tauri v2 + React 19 + Vite — Windows, macOS, Android, iOS, Arch Linux / Omarchy | `admin` | Local app and package host. Hosts packages and integrations |
+| Central | `apps/central` (`CT`) | Native Rust + Slint — Windows, macOS, Android, iOS, Arch Linux / Omarchy | `admin` | Local app and package host. Hosts packages and integrations |
 | Metro | `apps/metro` (`MT`) | Offline-first PWA | `member` | Social media and ticketing. Consumes Central-hosted packages |
 
 The PWA **is** Metro. There is no second web runtime folder. The path to build is `apps/metro`. Central-hosted packages (`apps/central/packages/` or equivalent) and Central-hosted integrations are a **sanctioned** shape (conflict 4 rewritten; GV-0004 C16).
 
 Do **not** build leftover `apps/admin` folders, `packages/shell-core`, Electron, or Next shells. `subterra-shell` remains until Phase 1 copies what is still useful.
 
-**Stack:** TypeScript strict, React 19, Vite. Rust only inside Tauri bindings (filesystem, local IPC, NFC hardware, DaVinci socket). Hub store: SQLite via SQLCipher + Yjs. Finance: Actual's own SQLite CRDT inside Open Books via `@actual-app/api`. Leftover PKM: dedicated Anytype workspace — not required as a monorepo package; Central hosts the Anytype integration. Open Axiom is cut.
+**Stack:** Central is native Rust with a Slint UI. Metro, packages, leftover shells, and Grounded Rules stay TypeScript (React 19, Vite). Standalone Rust libraries and binaries live in top-level `crates/` (planned examples: `voice-core`, `voice-server`). Hub store: SQLite via SQLCipher + Yjs. Finance: Actual's own SQLite CRDT inside Open Books via `@actual-app/api`. Leftover PKM: dedicated Anytype workspace — not required as a monorepo package; Central hosts the Anytype integration. Open Axiom is cut.
 
 **Omarchy** (Arch) is the dedicated local AI host. Ollama on localhost. Ship AppImage and PKGBUILD.
 
@@ -73,7 +75,7 @@ One product, one code, one folder. The folder is the name people say.
 
 | Code | Name | Path | Status |
 |------|------|------|--------|
-| CT | Central | `apps/central` | to build — local Tauri app and package host (aliases `LO`, `SC`, `ST`) |
+| CT | Central | `apps/central` | to build — native Rust/Slint app and package host (aliases `LO`, `SC`, `ST`) |
 | MT | Metro | `apps/metro` | to build — public PWA for social and ticketing (alias `SM`) |
 | PR | Pepper | `packages/pepper` | agent router (Ollama, Gemma 4 12B default). Hermes is the runtime. Installs on Central. Former code `LU` |
 | OG | Open Gig | `packages/open-gig` | profile, listing, rate, date request |
@@ -91,6 +93,7 @@ One product, one code, one folder. The folder is the name people say.
 | GR | Grounded Rules | this repo | rules / CI / templates. Former code GV. Design record filenames GV-000x stay |
 | WL | White-label | — | commercial gate on Metro, not a package (PI-001: registry-only; no catalog row) |
 | — | Open UI | `packages/open-ui` | Material 3 palette, type, spacing. No app code |
+| — | crates | `crates/` | planned Cargo workspace — standalone Rust libraries and binaries (`voice-core`, `voice-server` as planned examples). Those crates will use APP `VC` (Voice) with area `SP` (Speech); registration is a separate PR |
 
 **Address aliases** (keep on existing Dewey addresses; not folders to build): `ST` (leftover Shell), `LO` (former Central live code), `OD` (former Open Time live code / Open Day), `MB` (Mailbot), `BB` (Billbot), `BI` (former Open Bill), `CH` (former Community), `MA` (former Media), `BS` (former Banking), `GV` (former Grounded Rules). Blocks has no code. Existing Blocks `BK/N-####` were rewritten to `OT/N-####` (PI-011 A) before `BK` was reclaimed for Banking.
 
@@ -188,7 +191,7 @@ Leftover reusable workflows here:
 |----------|--------|
 | `ci-node.yml` | Live |
 | `deploy-web.yml` | Live (Vercel, `master`) |
-| `release-desktop.yml` | R0 stub — Electron / leftover Blocks, **not** Central Tauri |
+| `release-desktop.yml` | R0 stub — Electron / leftover Blocks, **not** the Central native Rust pipeline |
 | `publish-npm.yml` | R0 stub |
 | `build-android.yml` | R0 stub — Expo / leftover Blocks mobile, **not** Metro Android |
 | `nightly-dev-push.yml` | R0 stub |
@@ -215,11 +218,11 @@ Product-repo template under `templates/product-repo/` is only for leftover stand
 
 ## 11. Phases (from the blueprint)
 
-1. Workspace skeleton: layout, strict TypeScript, ESLint 9 flat, pnpm workspace, Turborepo.
+1. Workspace skeleton: layout (including `crates/`), strict TypeScript for the Node/web tree, ESLint 9 flat, pnpm workspace, Turborepo, Cargo workspace for `crates/`.
 2. Shell hub on SQLite + Yjs. Open Books around `@actual-app/api`. Open Bill separate. Anytype as a Central-hosted integration (leftover PKM workspace not required as a monorepo package). Owner-marked bridge allowlist: OB, OL, OT, AT.
 3. `luna` provider interface + tool registry. Default local provider at the Omarchy host.
-4. `packages/open-ui` tokens (palette, type, 4dp spacing) and domain widgets.
-5. Bundle Central in Tauri (including Arch / Omarchy) and Metro as the PWA. Confirm hub isolation and the marked-record bridge (OB + OL + OT + AT).
+4. `packages/open-ui` tokens (palette, type, 4dp spacing) and domain widgets. Central's native UI is Slint.
+5. Bundle Central as native Rust/Slint (including Arch / Omarchy) and Metro as the PWA. Confirm hub isolation and the marked-record bridge (OB + OL + OT + AT).
 6. Playwright suites listed under CI.
 
 ---

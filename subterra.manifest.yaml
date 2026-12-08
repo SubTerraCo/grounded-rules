@@ -151,7 +151,7 @@ items:
     defaultOpen: false
     sdk: null
     status: reserved
-    note: "Local Tauri app and package host, including Arch Linux for Omarchy. Catalog audience admin mounts here. Former codes LO and SC are address aliases."
+    note: "Native Rust app with a Slint UI, and the package host, including Arch Linux for Omarchy. Catalog audience admin mounts here. Former codes LO and SC are address aliases. Powerline lock 2026-12-07: not Tauri."
 
   - id: subterra-metro
     appCode: SM

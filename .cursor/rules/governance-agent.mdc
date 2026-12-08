@@ -41,7 +41,7 @@ Product repos **consume** Grounded Rules; they must not fork conflicting Dewey, 
 ## Standing invariants
 
 - Every SubTerraCo repo uses **`master`** as its default branch (constitution §4.1). Do not invent another production-branch name.
-- New application code is **TypeScript**. Python is allowed only when the work needs Python. Config and tooling files that the tool itself requires to be JavaScript may stay JavaScript (constitution §14).
+- New application code is **TypeScript**, except Central (`apps/central`) and standalone Cargo crates in `crates/` (constitution §14, GV-0008 / PI-023). Central is a native Rust app with a Slint UI. Python is allowed only when the work needs Python. Config and tooling files that the tool itself requires to be JavaScript may stay JavaScript.
 - All SubTerra repos live under **`SubTerraCo`** (Team plan required for private-repo reusable workflows).
 - Twin SDKs (`@subterra/app-sdk`, `@subterra/integration-sdk`) must export identical symbol names equal to `SDK_SURFACE`, differing only in `SDK_ROLE`, for as long as the leftover `subterra-shell` surface exists. Change the surface in `sdk-contract` and mirror into both twins. Do **not** declare those twin fields on new monorepo catalog items (`marketplace: null`, `sdk: null`, `audience` is the gate).
 - Vendor upstreams are a separate `upstream` remote — `origin` is always our own repo.

@@ -27,10 +27,11 @@ How to answer: check one option, fill **Text** if needed (required for Other), a
 
 Decisions (`open`). 1 item.
 
-- [PI-006](#pi-006-tauri-luna-os-release-workflow) — Q6 Central Tauri release workflow timing
+- [PI-006](#pi-006-tauri-luna-os-release-workflow) — Q6 Central release workflow timing (Tauri framing superseded 2026-12-07; remaining follow-up is a Rust reusable workflow)
 
 ## Answered
 
+- [PI-023](#pi-023-central-rust-slint-crates) — Central native Rust/Slint; top-level `crates/` / 2026-12-07 Powerline
 - [PI-019](#pi-019-central-hub-metro-social-anytype) — Central personal hub + Metro social; Anytype Central integration; packages-under-Central sanctioned; bridge OB+BI+OT+AT / 2026-09-30 voice
 - [PI-003](#pi-003-palette-replace-vs-supplement) — A) Replace amber entirely / 2026-09-30 MT
 - [PI-014](#pi-014-shell-token-pr-3-lattice-nits) — A) accept residual nits / merged 2026-09-30 MT
@@ -43,8 +44,8 @@ Decisions (`open`). 1 item.
 - [PI-018](#pi-018-open-day-to-open-time) — A) Open Day → Open Time / OD → OT / 2026-09-30 MT
 - [PI-011](#pi-011-dewey-bk-to-ot-rewrite) — A) Rewrite existing BK→OT / 2026-09-30 MT
 - [PI-020](#pi-020-grok-bot-anytype-destination) — Central integration; conflict three+four resolved / 2026-09-30 MT
-- [PI-021](#pi-021-shell-swap-metro-central-pepper) — Central local Tauri `CT`; Metro public PWA `MT`; Pepper `PR` / 2026-09-30 MT
-- [PI-008](#pi-008-arch-omarchy-platform-code) — B) `PP.LX` Linux for Arch/Omarchy on Central Tauri / 2026-09-30 MT
+- [PI-021](#pi-021-shell-swap-metro-central-pepper) — Central local `CT`; Metro public PWA `MT`; Pepper `PR` / 2026-09-30 MT (Tauri runtime superseded by PI-023)
+- [PI-008](#pi-008-arch-omarchy-platform-code) — B) `PP.LX` Linux for Arch/Omarchy on Central / 2026-09-30 MT (Tauri/WebKitGTK runtime superseded by PI-023)
 - [PI-012](#pi-012-gv-0002-on-disk-filename) — B) Keep filename forever (landmark) / 2026-09-30 MT
 - [PI-022](#pi-022-hybrid-architecture-lock) — Hybrid lock on the PI-021 shells / 2026-09-30 MT
 - [PI-004](#pi-004-font-families-for-open-ui) — A) Roboto + Roboto Flex as typeface lock / 2026-09-30 MT
@@ -128,7 +129,7 @@ Decisions (`open`). 1 item.
 
 <h2 id="pi-006-tauri-luna-os-release-workflow">PI-006 — Q6 Central Tauri release workflow timing</h2>
 
-- **Status:** `open`
+- **Status:** `open` (Tauri framing superseded 2026-12-07 by [PI-023](#pi-023-central-rust-slint-crates); remaining question is when to author a **Rust** reusable workflow for Central / `crates/`, not a Tauri stub)
 - **Needed:** decision
 - **Question:** When should a Tauri release workflow for Central (`apps/central`) be authored? Metro is the PWA and does not get this Tauri stub.
 - **Options:**
@@ -136,7 +137,7 @@ Decisions (`open`). 1 item.
   - [ ] B) Author stub now on Grounded Rules
   - [ ] C) Other (text)
 - **Text:**
-- **More context:** [CHANGELOG-cleanup-2026-09-30.md](CHANGELOG-cleanup-2026-09-30.md) Still open #6. [ARCHITECTURE.md](ARCHITECTURE.md) Phases. [merged PR #7](https://github.com/SubTerraCo/subterra-governance/pull/7).
+- **More context:** [CHANGELOG-cleanup-2026-09-30.md](CHANGELOG-cleanup-2026-09-30.md) Still open #6. [ARCHITECTURE.md](ARCHITECTURE.md) Phases. [merged PR #7](https://github.com/SubTerraCo/subterra-governance/pull/7). [PI-023](#pi-023-central-rust-slint-crates) (2026-12-07) locks Central as native Rust/Slint. CI for Cargo is follow-up, not this lock.
 
 ---
 
@@ -164,7 +165,7 @@ Decisions (`open`). 1 item.
   - [x] B) Add Linux/Arch platform code (name in Text)
   - [ ] C) Other (text)
 - **Text:** `PP.LX` = Linux. Arch/Omarchy is the flavor. Native Tauri on Central.
-- **More context:** [CHANGELOG-cleanup-2026-09-30.md](CHANGELOG-cleanup-2026-09-30.md) Still open #8. [merged PR #7](https://github.com/SubTerraCo/subterra-governance/pull/7).
+- **More context:** [CHANGELOG-cleanup-2026-09-30.md](CHANGELOG-cleanup-2026-09-30.md) Still open #8. [merged PR #7](https://github.com/SubTerraCo/subterra-governance/pull/7). `PP.LX` = Linux still stands. Native stack superseded by [PI-023](#pi-023-central-rust-slint-crates): Rust/Slint, not Tauri/WebKitGTK.
 
 ---
 
@@ -354,7 +355,7 @@ Decisions (`open`). 1 item.
   - [ ] B) Keep Metro on Tauri and Central on the PWA
   - [ ] C) Other (text)
 - **Text:** Powerline 2026-09-30. Drop the SubTerra prefix. Metro is the public PWA (social and tickets). Central is the local Tauri app and holds the packages. Luna the agent is Pepper, in honor of Pepper Potts. Hermes is the runtime. Repo slug to follow: `SubTerraCo/central`.
-- **More context:** [ARCHITECTURE.md](ARCHITECTURE.md) Shell roles. [DESIGN_RECORDS/GV-0004-enterprise-monorepo.md](DESIGN_RECORDS/GV-0004-enterprise-monorepo.md).
+- **More context:** [ARCHITECTURE.md](ARCHITECTURE.md) Shell roles. [DESIGN_RECORDS/GV-0004-enterprise-monorepo.md](DESIGN_RECORDS/GV-0004-enterprise-monorepo.md). Host names still stand. Central runtime (Tauri) superseded by [PI-023](#pi-023-central-rust-slint-crates) (2026-12-07).
 
 ---
 
@@ -367,4 +368,17 @@ Decisions (`open`). 1 item.
   - [x] A) Yes. One monorepo. Central (`CT`) is Tauri and hosts packages. Metro (`MT`) is the PWA for social and ticketing. Pepper (`PR`) is the agent. Not polyrepo. Do not write “omni-repo”.
   - [ ] B) Other (text)
 - **Text:** Hybrid locked (team Yes 6–0). This id is PI-022 because PI-020 is Grok bot Anytype and PI-021 is the shell swap. Former draft called this PI-020.
-- **More context:** [DESIGN_RECORDS/GV-0005-hybrid-architecture-lock.md](DESIGN_RECORDS/GV-0005-hybrid-architecture-lock.md).
+- **More context:** [DESIGN_RECORDS/GV-0005-hybrid-architecture-lock.md](DESIGN_RECORDS/GV-0005-hybrid-architecture-lock.md). Central runtime (Tauri) superseded by [PI-023](#pi-023-central-rust-slint-crates) (2026-12-07). Hybrid shape (one monorepo, two hosts, standalone packages) still stands.
+
+---
+
+<h2 id="pi-023-central-rust-slint-crates">PI-023 — Central native Rust/Slint and crates/</h2>
+
+- **Status:** `answered` (2026-12-07 Powerline)
+- **Needed:** decision
+- **Question:** What is Central’s app stack, and where do standalone Rust crates live?
+- **Options:**
+  - [x] A) Central (`CT`) is a native Rust app with a Slint UI. Rust is an allowed app language for Central. Top-level `crates/` holds standalone Cargo workspace members (planned examples: `crates/voice-core` library, `crates/voice-server` binary). Metro stays the public PWA. TypeScript remains the default for Metro, packages, leftover shells, and Grounded Rules.
+  - [ ] B) Other (text)
+- **Text:** Powerline 2026-12-07. Central is native Rust/Slint, not Tauri. `crates/` is approved beside `apps/` and `packages/`. First planned members are `voice-core` (library) and `voice-server` (binary). Those crates will use APP `VC` (Voice) with area `SP` (Speech); registration is a separate PR. CI Rust reusable workflow is follow-up.
+- **More context:** [ARCHITECTURE.md](ARCHITECTURE.md) Stack. [DESIGN_RECORDS/GV-0008-central-rust-slint-crates.md](DESIGN_RECORDS/GV-0008-central-rust-slint-crates.md). [PI-021](#pi-021-shell-swap-metro-central-pepper) named Central as Tauri; this record supersedes that runtime.

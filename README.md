@@ -22,6 +22,7 @@ Readable current-state summary: **[Docs/GOVERNANCE_OVERVIEW.md](./Docs/GOVERNANC
 - [Docs/GOVERNANCE_OVERVIEW.md](./Docs/GOVERNANCE_OVERVIEW.md) — current state of Grounded Rules
 - [Docs/ARCHITECTURE.md](./Docs/ARCHITECTURE.md) — enterprise monorepo blueprint (**wins** where older rulings disagree)
 - [Docs/DESIGN_RECORDS/GV-0004-enterprise-monorepo.md](./Docs/DESIGN_RECORDS/GV-0004-enterprise-monorepo.md) — locked conflict resolutions
+- [Docs/DESIGN_RECORDS/GV-0008-central-rust-slint-crates.md](./Docs/DESIGN_RECORDS/GV-0008-central-rust-slint-crates.md) — Central native Rust/Slint and `crates/`
 - [CI_OPS_CONSTITUTION.md](./CI_OPS_CONSTITUTION.md) — Dewey, versioning, audience, NFC, Material 3, license. Silent only where GV-0004 is silent
 - [subterra.manifest.yaml](./subterra.manifest.yaml)
 - [codes/APP_REGISTRY.yaml](./codes/APP_REGISTRY.yaml)
@@ -32,11 +33,11 @@ Readable current-state summary: **[Docs/GOVERNANCE_OVERVIEW.md](./Docs/GOVERNANC
 - [Docs/DESIGN_RECORDS/GV-0003-material-3.md](./Docs/DESIGN_RECORDS/GV-0003-material-3.md) — Material Design 3 (tokens now `packages/open-ui`)
 - [.cursor/rules/governance-agent.mdc](./.cursor/rules/governance-agent.mdc)
 
-## Current product shape (GV-0004 + Powerline lock 2026-09-30)
+## Current product shape (GV-0004 + Powerline lock 2026-09-30; runtime PI-023)
 
-- Two runtimes: `apps/metro` (Tauri v2 social media app, including Arch / Omarchy; consumes Central-hosted packages) and `apps/central` (PWA personal AI hub and suite of all tools; hosts packages and integrations).
+- Two runtimes: `apps/central` (native Rust app with a Slint UI, including Arch / Omarchy; hosts packages and integrations) and `apps/metro` (offline-first PWA for social media and ticketing; consumes Central-hosted packages). Standalone Rust crates live in top-level `crates/` (planned examples: `voice-core`, `voice-server`).
 - **Packages-under-Central is sanctioned** (`apps/central/packages/` or equivalent). Old cut that this invented a forbidden product shape is rewritten (GV-0004 C16).
-- Catalog `audience` values stay `admin` and `member` (GV-0002 D4). Mapping: `admin` → Metro; `member` → Central. Default `["admin"]` fail-closed. No third audience. Audience strings are mount gates, not product-role labels.
+- Catalog `audience` values stay `admin` and `member` (GV-0002 D4). Mapping: `admin` → Central; `member` → Metro. Default `["admin"]` fail-closed. No third audience. Audience strings are mount gates, not product-role labels.
 - Metro↔Central data bridge (off by default, owner-marked): Open Books, Open Bill, Open Time, **and Anytype (`AT`)**.
 - Packages: Open Time, Open Sort, Open Books, Open Bill, Subtoken, Luna, Banking, Forum, Home Assistant, Media, Open UI. Anytype is a Central-hosted integration (leftover PKM workspace is not required as a monorepo package).
 - Twin `role` / `marketplace` / SDK fields are **deprecated leftover** on standalone-repo rows. New monorepo packages: `marketplace: null`, `sdk: null`.
